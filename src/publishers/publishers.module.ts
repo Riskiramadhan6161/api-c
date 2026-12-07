@@ -8,6 +8,6 @@ import { Publisher } from './entities/publisher.entity.js';
   imports: [TypeOrmModule.forFeature([Publisher])],
   controllers: [PublishersController],
   providers: [PublishersService],
-  exports: [PublishersService],
+  exports: [TypeOrmModule],
 })
 export class PublishersModule {}

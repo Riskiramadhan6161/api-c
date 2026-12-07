@@ -8,6 +8,6 @@ import { Payment } from './entities/payment.entity.js';
   imports: [TypeOrmModule.forFeature([Payment])],
   controllers: [PaymentsController],
   providers: [PaymentsService],
-  exports: [PaymentsService],
+  exports: [TypeOrmModule],
 })
 export class PaymentsModule {}

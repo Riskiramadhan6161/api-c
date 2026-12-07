@@ -16,6 +16,10 @@ import { OrdersModule } from './orders/orders.module.js';
 import { OrderItemsModule } from './order_items_/order_items_.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
+import { AuthorModule } from './author/author.module.js';
+import { UsersModule } from './users/users.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
 
 @Module({
   imports: [
@@ -43,8 +47,8 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
-        autoLoadEntities: true,
-        synchronize: configService.get<string>('NODE_ENV') === 'development',
+       autoLoadEntities: true,
+synchronize: configService.get<string>('NODE_ENV') !== 'production',
       }),
     }),
     BookModule,
@@ -59,6 +63,10 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
     OrderItemsModule,
     PaymentsModule,
     ShipmentsModule,
+    AuthorModule,
+    UsersModule,
+    RolesModule,
+    PermissionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

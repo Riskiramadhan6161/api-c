@@ -8,6 +8,6 @@ import { Order } from './entities/order.entity.js';
   imports: [TypeOrmModule.forFeature([Order])],
   controllers: [OrdersController],
   providers: [OrdersService],
-  exports: [OrdersService],
+  exports: [TypeOrmModule],
 })
 export class OrdersModule {}

@@ -8,6 +8,6 @@ import { BooksAuthor } from './entities/books_author.entity.js';
   imports: [TypeOrmModule.forFeature([BooksAuthor])],
   controllers: [BooksAuthorsController],
   providers: [BooksAuthorsService],
-  exports: [BooksAuthorsService],
+  exports: [TypeOrmModule],
 })
 export class BooksAuthorsModule {}
